@@ -3,6 +3,7 @@
     <aside class="app-side">
       <h1 class="app-title">网络舆情智能预警平台</h1>
       <nav class="nav-list">
+        <a class="nav-item nav-desk" href="/desk/index.html">研判台 · 按号定位旧件</a>
         <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
           {{ item.label }}
         </RouterLink>

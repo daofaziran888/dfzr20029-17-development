@@ -20,6 +20,12 @@ async function refresh() {
   list(
     data.items,
     (el, row) => {
+      const meta = document.createElement("p");
+      meta.className = "row-meta";
+      const no = document.createElement("code");
+      no.className = "row-no";
+      no.textContent = row.feedback_no || `反馈#${row.id}`;
+      meta.append(no, document.createTextNode(` · ${row.model_version || "本地模型"} · ${row.predicted_at || ""}`));
       const text = document.createElement("p");
       text.textContent = row.text;
       const open = document.createElement("button");
@@ -28,7 +34,7 @@ async function refresh() {
         ? `查看复核 · ${row.reviewed}`
         : `复核 · ${row.suggested || "待判断"}`;
       open.onclick = () => select(row);
-      el.append(text, open);
+      el.append(meta, text, open);
     },
     "尚无反馈。",
   );

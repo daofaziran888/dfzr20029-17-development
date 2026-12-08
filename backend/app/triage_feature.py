@@ -200,6 +200,7 @@ def predict_batch(texts: list[str]):
 @router.get("/recent")
 def recent():
     with closing(connect()) as db:
+        total = db.execute("SELECT COUNT(*) AS cnt FROM feedback").fetchone()["cnt"]
         items = [
             dict(r)
             for r in db.execute("SELECT * FROM feedback ORDER BY id DESC LIMIT 50")
@@ -216,6 +217,8 @@ def recent():
             "labels": list(SAMPLES),
             "items": items,
             "stats": stats,
+            "total": total,
+            "window_size": 50,
             "model_version": "sentiment-v1.0",
         }
 

@@ -251,3 +251,13 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* 研判台（静态 desk）入口 */
+.nav-item.nav-desk {
+  background: #175849;
+  color: #fff !important;
+  border-radius: 6px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.nav-item.nav-desk:hover { background: #1f7a63; }
